@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nursing Digital Hub | Unit Kejururawatan HTPN Kajang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#3b2a6b;--teal:#7c3aed;--teal-d:#6425d0;--mint:#f0eafd;--pink:#f7a1f3;--sky:#9be6fd;--coral:#f59ad8;--bg:#f4f0fe;--card:#fff;--ink:#3b2f5c;--muted:#6f6691;--line:#e9e2f8;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Quicksand',system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.55;font-size:15px;background:var(--bg);min-height:100vh}
+body::before{content:'';position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(38% 38% at 30% 22%,#a78bfa99,transparent),radial-gradient(34% 34% at 78% 25%,#f7a1f399,transparent),radial-gradient(40% 40% at 45% 82%,#9be6fdaa,transparent),radial-gradient(30% 30% at 82% 78%,#f5d0fe88,transparent);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-4%) rotate(8deg) scale(1.08)}}
+[hidden]{display:none!important}
+a{color:var(--teal)}
+h1,h2,h3{line-height:1.25;color:var(--navy);font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{border:0;background:linear-gradient(120deg,#7c3aed,#9d5cf0);color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #7c3aed55}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:#ffffffcc;color:var(--teal-d);border:1.5px solid var(--line)}
+.btn.danger{background:#fff;color:#b4235a;border:1.5px solid #f6c6da}
+.btn.sm{padding:6px 14px;font-size:13px}
+input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#e879f9);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;object-fit:contain}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{display:block;font-size:16px;line-height:1.2}
+.brand small{display:block;font-size:11.5px;opacity:.85;line-height:1.3}
+
+/* halaman awam */
+.pnav{max-width:1140px;margin:auto;padding:18px 20px}
+.hero{max-width:1140px;margin:auto;padding:14px 20px 30px;display:grid;grid-template-columns:1.25fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,54px);letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(100deg,#7c3aed,#d946ef,#0ea5e9,#7c3aed);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.lead{margin-top:14px;font-size:16.5px;color:var(--muted);max-width:54ch}
+.greet{display:flex;align-items:flex-end;gap:6px;margin-top:18px}
+.greet .nurse{width:165px;flex:none}
+.bubble{position:relative;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 10px 30px #7c3aed22}
+.greet .bubble{margin-bottom:60px}
+.bubble::after{content:'';position:absolute;left:-9px;bottom:18px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.login{background:#ffffffd9;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:32px;padding:30px;box-shadow:0 30px 70px #7c3aed33}
+.login .btn{width:100%;margin-top:18px;padding:13px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.err{background:#fde8f1;color:#9d174d;border-radius:12px;padding:9px 12px;font-size:13.5px;margin-top:12px}
+.explore{padding:28px 0 0}
+.explore h2{text-align:center}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;margin:18px 0}
+.feat button{border:2px solid transparent;background:#ffffffd9;border-radius:24px;padding:18px 12px;cursor:pointer;font-weight:700;display:grid;justify-items:center;gap:8px;transition:transform .25s,box-shadow .25s}
+.feat button:hover{transform:translateY(-6px);box-shadow:0 16px 30px #7c3aed26}
+.feat button.on{border-color:var(--teal);background:#fff}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--mint);color:var(--teal-d);flex:none}
+.ico svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.demo{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center;background:#ffffffc9;border-radius:30px;padding:20px}
+.demo ol{list-style:none;display:grid;gap:9px;counter-reset:n}
+.demo li{counter-increment:n;display:flex;gap:10px;animation:rise .45s both}
+.demo li::before{content:counter(n);width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#e879f9);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px}
+
+/* aplikasi */
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;align-items:start}
+aside{background:linear-gradient(175deg,#7c3aed 0%,#8b6cf6 45%,#a8c4fd 100%);color:#fff;padding:22px 14px;position:sticky;top:12px;height:calc(100vh - 24px);margin:12px 0 12px 12px;border-radius:32px;overflow:auto;box-shadow:0 20px 40px #7c3aed33;z-index:6}
+aside .brand b{color:#fff}
+aside .logo{background:#ffffff33}
+aside nav{margin-top:26px;display:flex;flex-direction:column;gap:5px}
+aside nav button{background:none;border:0;color:#fff;text-align:left;padding:11px 14px;border-radius:16px;cursor:pointer;font-weight:700;display:flex;gap:12px;align-items:center;transition:background .2s,transform .2s}
+aside nav button:hover{background:#ffffff2b;transform:translateX(4px)}
+aside nav button.on{background:#fff;color:var(--teal-d)}
+#menuBtn,#closeBtn{display:none;border:0;background:none;cursor:pointer;font-size:26px;line-height:1}
+main{padding:22px clamp(14px,3vw,34px) 190px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.top .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card{background:#ffffffe8;border:1px solid #fff;border-radius:var(--r);padding:18px;box-shadow:0 8px 26px #7c3aed14}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.grid>.card{transition:transform .25s,box-shadow .25s}
+.grid>.card:hover{transform:translateY(-6px);box-shadow:0 18px 34px #7c3aed2e}
+#view.masuk>*,#view.masuk .grid>*{animation:rise .5s both}
+#view.masuk>:nth-child(2){animation-delay:.08s}#view.masuk>:nth-child(3){animation-delay:.16s}#view.masuk>:nth-child(n+4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:22px}
+.stat{border:0}
+.stat:nth-child(4n+1){background:linear-gradient(135deg,#d9ccfb,#efe8ff)}
+.stat:nth-child(4n+2){background:linear-gradient(135deg,#b7e4fd,#e3f6ff)}
+.stat:nth-child(4n+3){background:linear-gradient(135deg,#fbc9ae,#ffeade)}
+.stat:nth-child(4n){background:linear-gradient(135deg,#c4f3da,#e8fbf0)}
+.stat b{display:block;font-size:34px;color:var(--navy);line-height:1.1}
+.stat span{font-size:13px;font-weight:700}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.item{padding:13px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--mint);color:var(--teal-d)}
+.tag.hot{background:#fde4f3;color:#a3155f}
+.tag.wait{background:#ffeedd;color:#8a4b08}
+.poster{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-bottom:10px;background:var(--mint)}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tabs{display:inline-flex;gap:4px;flex-wrap:wrap;margin-bottom:16px;background:linear-gradient(90deg,#e4dbfb,#fbd5f6);padding:5px;border-radius:26px}
+#isi .tabs{display:flex;width:max-content;max-width:100%}
+.tabs button{border:0;background:none;border-radius:99px;padding:7px 18px;cursor:pointer;font-weight:700}
+.tabs button.on{background:#fff;color:var(--teal-d);box-shadow:0 3px 10px #7c3aed22}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font-size:11.5px;font-weight:700;color:var(--muted);text-align:center}
+.day{min-height:84px;border-radius:14px;padding:5px;background:#ffffffe0;font-size:11.5px;transition:transform .2s}
+.day:hover{transform:scale(1.04)}
+.day.today{border:2px solid var(--teal)}
+.ev{display:block;width:100%;border:0;text-align:left;border-radius:8px;padding:2px 6px;margin-top:3px;background:#d9ccfb;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px}
+.ev.p{background:#fbc9ae}
+.chart{width:100%;height:auto;display:block}
+.chart .line{fill:none;stroke:#b794f6;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.4s ease}
+.chart text{font-size:11px;fill:var(--muted);text-anchor:middle}
+@keyframes draw{from{stroke-dashoffset:1}}
+.check{display:flex;gap:8px;align-items:center;font-weight:500}
+.check input,td input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal)}
+dialog{border:0;border-radius:30px;padding:24px;width:min(560px,94vw);max-height:90vh;margin:auto;box-shadow:0 30px 70px #3b2a6b55;color:var(--ink)}
+dialog[open]{animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+dialog::backdrop{background:#3b2a6b77;backdrop-filter:blur(4px)}
+.tip{display:flex;gap:10px;align-items:center;background:var(--mint);border-radius:18px;padding:8px 14px 0 6px;margin-bottom:6px;font-size:13.5px}
+.tip .nurse{width:74px;flex:none;align-self:flex-end}
+.tip p{padding-bottom:8px}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;z-index:40;max-width:92vw;animation:rise .3s}
+#busy{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,#7c3aed,#f7a1f3,#9be6fd);animation:p .8s infinite alternate;z-index:41}
+@keyframes p{from{opacity:.35}to{opacity:1}}
+
+/* jururawat beranimasi */
+.nurse{display:block;overflow:visible}
+.nurse .body{animation:bob 3s ease-in-out infinite}
+.nurse .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.nurse .wave{transform-origin:148px 160px;animation:wave 2.4s ease-in-out infinite}
+.nurse .mouth{transform-box:fill-box;transform-origin:center}
+.talking .nurse .mouth{animation:talk .28s infinite alternate}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-16deg)}80%{transform:rotate(8deg)}}
+@keyframes talk{to{transform:scaleY(2)}}
+#mascot{position:fixed;right:14px;bottom:8px;z-index:5;border:0;background:none;cursor:pointer;display:grid;justify-items:center;transition:transform .2s}
+#mascot:hover{transform:scale(1.08)}
+#mascot .nurse{width:100px}
+#mascot span{background:#fff;border-radius:99px;padding:5px 13px;font-size:12.5px;font-weight:700;color:var(--teal-d);box-shadow:0 6px 18px #7c3aed44;margin-top:-8px;position:relative}
+#tour{position:fixed;inset:0;z-index:30}
+#spot{position:fixed;border-radius:18px;border:3px solid #fff;box-shadow:0 0 0 5px #a855f7,0 0 0 200vmax #2e1a5eb0;transition:all .4s ease;pointer-events:none}
+#guide{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(620px,96vw);display:flex;align-items:flex-end}
+#guide.atas{bottom:auto;top:12px}
+#guide .nurse{width:150px;flex:none}
+#guide .bubble{flex:1;margin-bottom:12px}
+#guide .dots{display:flex;gap:5px;margin:8px 0}
+#guide .dots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:width .3s}
+#guide .dots i.on{width:22px;background:var(--teal)}
+#guide .acts{margin-top:4px}
+
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .hero .login{order:-1}
+ .demo{grid-template-columns:1fr;justify-items:center}
+ .cols{grid-template-columns:1fr}
+ .app{grid-template-columns:1fr}
+ aside{position:fixed;top:0;left:0;height:100dvh;width:min(280px,82vw);margin:0;border-radius:0 32px 32px 0;transform:translateX(-105%);visibility:hidden;transition:transform .35s,visibility .35s}
+ .app.buka aside{transform:none;visibility:visible}
+ #menuBtn{display:block;color:var(--teal)}
+ #closeBtn{display:block;color:#fff;margin-bottom:14px}
+ .day{min-height:58px}
+ #mascot .nurse{width:74px}
+ #guide .nurse{width:96px;margin-right:2px}
+ #guide .bubble{font-size:13.5px;padding:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media print{aside,.top,.btn,.noprint,#mascot,#tour{display:none!important}.app{display:block}body{background:#fff}body::before{display:none}main{padding:0}#view>*{animation:none!important}}
+.tip .nurse .mouth{animation:talk .28s 12 alternate}
+</style>
+</head>
+<body>
+<div id="busy" hidden></div>
+
+<!-- ===== HALAMAN AWAM + LOG MASUK ===== -->
+<div id="public">
+  <div class="pnav"><div class="brand"><span class="logo">NDH</span><div><b>Nursing Digital Hub</b><small>Unit Kejururawatan · Hospital Tengku Permaisuri Norashikin, Kajang</small></div></div></div>
+  <div class="hero">
+    <div>
+      <h1>Satu hab digital untuk <span>warga kejururawatan</span></h1>
+      <p class="lead">Makluman terkini, pautan sistem, takwim latihan dan saluran aduan Unit Kejururawatan HTPN Kajang dalam satu tempat.</p>
+      <div class="greet"><div id="greetNurse"></div><div class="bubble"><b>Hai! Saya Jururawat Aina.</b><p>Kali pertama di sini? Saya boleh tunjukkan caranya.</p><button type="button" class="btn sm" id="greetBtn" style="margin-top:8px">Tunjuk cara log masuk</button></div></div>
+    </div>
+    <form class="login" id="loginForm">
+      <h2>Log masuk</h2>
+      <label for="uid">ID pekerja</label><input id="uid" autocomplete="username" required>
+      <label for="pwd">Kata laluan</label><input id="pwd" type="password" autocomplete="current-password" required>
+      <div class="err" id="loginErr" hidden></div>
+      <button class="btn" id="loginBtn">Log masuk</button>
+      <p class="note">Untuk kakitangan yang berdaftar sahaja. Terlupa kata laluan? Hubungi pentadbir sistem.</p>
+    </form>
+  </div>
+  <footer>© <span class="year"></span> Unit Kejururawatan, Hospital Tengku Permaisuri Norashikin, Kajang</footer>
+</div>
+
+<!-- ===== APLIKASI ===== -->
+<div id="app" class="app" hidden>
+  <aside>
+    <button id="closeBtn" aria-label="Tutup menu">×</button>
+    <div class="brand"><span class="logo">NDH</span><div><b>Nursing Digital Hub</b><small>HTPN Kajang</small></div></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <div class="top">
+      <div class="brand"><button id="menuBtn" aria-label="Buka menu">☰</button><h2 id="title"></h2></div>
+      <div class="who"><span class="meta" id="who"></span><button class="btn ghost sm" id="pwBtn">Tukar kata laluan</button><button class="btn ghost sm" id="outBtn">Log keluar</button></div>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<button type="button" id="mascot" aria-label="Tunjuk cara guna halaman ini"></button>
+<dialog id="dlg"></dialog>
+<div id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script>
+'use strict';
+const CFG = window.NDH_CONFIG || {};
+const $ = (q, el = document) => el.querySelector(q);
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
+const tarikh = t => t ? t.slice(0, 10).split('-').reverse().join('/') : '';
+const julat = e => tarikh(e.tarikhMula) + (e.tarikhTamat && e.tarikhTamat !== e.tarikhMula ? ' – ' + tarikh(e.tarikhTamat) : '');
+const hariIni = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Kuala_Lumpur'}).format(new Date());
+// Pautan kongsi Google Drive ditukar kepada pautan imej
+const imej = u => { const m = /drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/.exec(u || ''); return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : u; };
+
+const store = {
+  get() { try { return sessionStorage.getItem('ndh'); } catch { return this.v || null; } },
+  set(t) { this.v = t; try { t ? sessionStorage.setItem('ndh', t) : sessionStorage.removeItem('ndh'); } catch {} }
+};
+let me = null, page = 'dashboard', pending = 0;
+const can = (kod, t = 'lihat') => !!me && (me.kebenaran[kod] || []).includes(t);
+
+async function api(tindakan, data = {}) {
+  $('#busy').hidden = false; pending++;
+  try {
+    let j;
+    try {
+      // Tanpa header Content-Type supaya tiada "preflight" CORS pada Apps Script
+      const r = await fetch(CFG.API_URL, {method: 'POST', body: JSON.stringify({tindakan, data, token: store.get()})});
+      j = await r.json();
+    } catch { throw new Error('Tidak dapat berhubung dengan pelayan. Semak internet atau tetapan API_URL.'); }
+    if (!j.ok) { if (j.sesiTamat) keluar(); throw new Error(j.ralat); }
+    return j.data;
+  } finally { if (!--pending) $('#busy').hidden = true; }
+}
+
+let toastTimer;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 4000); }
+const gagal = e => toast(e.message);
+
+/* ---------- karikatur jururawat (lukisan SVG asli) ---------- */
+function jururawat(siapa = 'aina') {
+  const kulit = '#f6c7a5', garis = '#3b2a6b';
+  const kepala = siapa === 'aina'
+    ? `<path d="M100 18C58 18 46 54 48 88c1 26-8 46-14 58 20 14 46 18 66 18s46-4 66-18c-6-12-15-32-14-58 2-34-10-70-52-70z" fill="#fff" stroke="#c9bdf0" stroke-width="2.5"/>
+       <ellipse cx="100" cy="88" rx="37" ry="41" fill="${kulit}"/>
+       <path d="M64 76c6-24 20-31 36-31s30 7 36 31c-14-14-24-17-36-17s-22 3-36 17z" fill="#e4dbfb"/>
+       <path d="M74 27q26-12 52 0l-4 17q-22-7-44 0z" fill="#fff" stroke="#c9bdf0" stroke-width="2"/><path d="M80 37q20-6 40 0" stroke="#7c3aed" stroke-width="4" fill="none"/>`
+    : `<circle cx="62" cy="90" r="9" fill="${kulit}"/><circle cx="138" cy="90" r="9" fill="${kulit}"/>
+       <ellipse cx="100" cy="86" rx="39" ry="43" fill="${kulit}"/>
+       <path d="M60 82C54 46 76 32 104 34c28 1 42 20 36 48-5-18-10-24-18-28-14 10-38 12-54 8-4 5-6 11-8 20z" fill="#35254f"/>`;
+  return `<svg class="nurse" viewBox="0 0 200 230" role="img" aria-label="Karikatur jururawat ${siapa === 'aina' ? 'Aina' : 'Amir'}"><g class="body">
+    <path d="M42 230c2-52 22-80 58-80s56 28 58 80z" fill="#fff" stroke="#c9bdf0" stroke-width="2.5"/>
+    <path d="M82 154l18 24 18-24" fill="none" stroke="#c9bdf0" stroke-width="3"/>
+    <path d="M56 176l18-12M144 176l-18-12" stroke="#7c3aed" stroke-width="7" stroke-linecap="round"/>
+    ${kepala}
+    <g class="eyes"><ellipse cx="85" cy="86" rx="4.5" ry="6" fill="${garis}"/><ellipse cx="115" cy="86" rx="4.5" ry="6" fill="${garis}"/><circle cx="87" cy="84" r="1.6" fill="#fff"/><circle cx="117" cy="84" r="1.6" fill="#fff"/></g>
+    <path d="M77 75q8-5 16-1M107 74q8-4 16 1" stroke="${garis}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="74" cy="101" r="7" fill="#f59ab5" opacity=".55"/><circle cx="126" cy="101" r="7" fill="#f59ab5" opacity=".55"/>
+    <path class="mouth" d="M88 106q12 12 24 0z" fill="#a8325a" stroke="#a8325a" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="113" y="188" width="34" height="13" rx="4" fill="#7c3aed"/><text x="130" y="197" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">${siapa === 'aina' ? 'AINA' : 'AMIR'}</text>
+    <circle cx="70" cy="196" r="9" fill="#fff" stroke="#7c3aed" stroke-width="3"/><path d="M70 191v5l4 2" stroke="${garis}" stroke-width="1.8" fill="none"/>
+    <g class="wave"><path d="M148 170q24-8 24-42" stroke="#fff" stroke-width="19" fill="none" stroke-linecap="round"/><path d="M148 170q24-8 24-42" stroke="#c9bdf0" stroke-width="2" fill="none"/><circle cx="173" cy="120" r="12" fill="${kulit}"/><path d="M167 111v-9M174 108v-10M181 112v-8" stroke="${kulit}" stroke-width="6" stroke-linecap="round"/></g>
+  </g></svg>`;
+}
+
+const IKON = {
+  dashboard: '<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/>',
+  sistem: '<path d="M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  takwim: '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
+  aduan: '<path d="M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5"/>',
+  laporan: '<path d="M4 20h16M7 17v-6M12 17V5M17 17V9"/>',
+  tetapan: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'
+};
+const ikon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IKON[k]}</svg>`;
+
+/* ---------- langkah demi langkah: [elemen yang disorot, ayat, syarat] ---------- */
+const menuSel = () => matchMedia('(max-width:860px)').matches ? '#menuBtn' : '#nav';
+const PANDUAN = {
+  login: {siapa: 'aina', langkah: () => [
+    [null, 'Assalamualaikum dan selamat datang! Saya Jururawat Aina. Jom saya tunjukkan cara log masuk.'],
+    ['#uid', 'Langkah 1: Taip ID pekerja anda di sini.'],
+    ['#pwd', 'Langkah 2: Taip kata laluan. Kali pertama, guna kata laluan sementara daripada pentadbir.'],
+    ['#loginBtn', 'Langkah 3: Tekan Log masuk. Jika diminta, tukar kata laluan sementara itu.']]},
+  dashboard: {siapa: 'aina', langkah: () => [
+    [null, 'Ini Dashboard. Di sini anda nampak ringkasan hari ini.'],
+    ['.stats', 'Langkah 1: Semak angka ringkasan seperti acara akan datang dan aduan anda.'],
+    ['.cols .card', 'Langkah 2: Baca Makluman. Tag "Penting" perlu diberi perhatian dahulu.'],
+    ['[data-add="Makluman"]', 'Untuk hebahan baharu, tekan + Tambah, isi borang, kemudian Simpan.'],
+    ['#view .grid', 'Langkah 3: Lihat iklan kursus dan program. Tekan "Daftar" jika ada.'],
+    ['[data-add="Iklan"]', 'Untuk iklan baharu, tekan + Tambah dan tampal pautan poster.'],
+    [menuSel(), 'Langkah 4: Guna menu ini untuk pergi ke modul lain.']]},
+  sistem: {siapa: 'aina', langkah: () => [
+    [null, 'Semua sistem kejururawatan dikumpulkan di sini.'],
+    ['#cari', 'Langkah 1: Taip nama sistem untuk mencarinya.'],
+    ['#hasil .card', 'Langkah 2: Tekan "Buka sistem". Ia dibuka dalam tab baharu.'],
+    ['[data-add="Pautan"]', 'Untuk menambah pautan, tekan + Tambah, isi nama dan URL, kemudian Simpan.']]},
+  takwim: {siapa: 'amir', langkah: () => [
+    [null, 'Hai, saya Jururawat Amir. Jom semak takwim latihan dan program.'],
+    ['[data-m="1"]', 'Langkah 1: Guna anak panah untuk menukar bulan.'],
+    ['#tapis', 'Langkah 2: Tapis mengikut Latihan atau Program.'],
+    ['.cal', 'Langkah 3: Tekan acara pada kalendar untuk melihat butirannya di bawah.'],
+    ['[data-add="Takwim"]', 'Untuk menambah acara, tekan + Tambah, pilih kategori dan tarikh, kemudian Simpan.']]},
+  aduan: {siapa: 'aina', langkah: () => [
+    [null, 'Ada aduan, pertanyaan atau cadangan? Kongsikan di sini.'],
+    ['#baru', 'Langkah 1: Tekan "+ Hantar baharu".'],
+    [null, 'Langkah 2: Pilih jenis, isi tajuk dan butiran, kemudian Hantar. Jangan masukkan maklumat pesakit.'],
+    ['#view .card', 'Langkah 3: Simpan no. rujukan dan semak status serta maklum balas di sini.'],
+    ['[data-s="semua"]', 'Pengurus: buka "Urus semua", kemudian tekan "Balas / kemas kini".']]},
+  laporan: {siapa: 'amir', langkah: () => [
+    [null, 'Ini bancian harian pengguna yang log masuk.'],
+    ['#tk', 'Langkah 1: Pilih tarikh bancian.'],
+    ['.stats', 'Langkah 2: Semak jumlah yang sudah dan belum log masuk.'],
+    ['.chart', 'Langkah 3: Lihat trend sepanjang bulan.'],
+    ['#csv', 'Langkah 4: Muat turun CSV, atau tekan Cetak / PDF di sebelahnya.']]},
+  'tetapan-pengguna': {siapa: 'aina', langkah: () => [
+    [null, 'Di sini anda mengurus akaun pengguna.'],
+    ['#tambah', 'Langkah 1: Tekan "+ Tambah pengguna", isi maklumat dan pilih peranan.'],
+    [null, 'Langkah 2: Salin kata laluan sementara. Ia dipaparkan sekali sahaja.'],
+    ['#cari', 'Langkah 3: Cari pengguna mengikut nama, ID atau unit.'],
+    ['#isi table', 'Langkah 4: Tekan "Ubah" untuk kemas kini, atau "Set semula" jika lupa kata laluan.']]},
+  'tetapan-peranan': {siapa: 'amir', langkah: () => [
+    [null, 'Di sini anda tetapkan akses mengikut peranan.'],
+    ['#isi .tabs', 'Langkah 1: Pilih peranan, atau tekan "+ Peranan baharu".'],
+    ['#isi table', 'Langkah 2: Tandakan Lihat, Tambah, Ubah atau Padam bagi setiap modul dan sub modul.'],
+    ['#isi button.btn', 'Langkah 3: Tekan "Simpan peranan".']]}
+};
+
+/* ---------- enjin panduan ---------- */
+let tur = null;
+const lihat = e => e && e.getClientRects().length > 0;
+const kunciPanduan = () => page === 'tetapan' ? 'tetapan-' + HALAMAN.tetapan.tab : page;
+function sudahLihat(k) { try { return localStorage.getItem(k) === '1'; } catch { return true; } }
+function tandaLihat(k) { try { localStorage.setItem(k, '1'); } catch {} }
+
+function mulaTur(kunci) {
+  tamatTur();
+  const p = PANDUAN[kunci];
+  if (!p) return;
+  // Langkah yang elemennya tiada (tiada kebenaran / tiada data) dilangkau
+  const langkah = p.langkah().filter(([sel]) => !sel || lihat($(sel)));
+  const el = document.createElement('div');
+  el.id = 'tour';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Panduan langkah demi langkah');
+  el.innerHTML = `<div id="spot"></div><div id="guide">${jururawat(p.siapa)}<div class="bubble"><div aria-live="polite" id="ayat"></div><div class="dots">${langkah.map(() => '<i></i>').join('')}</div><div class="acts"><button class="btn ghost sm" id="tBalik">Kembali</button><button class="btn sm" id="tTerus"></button><button class="btn ghost sm" id="tTutup">Tutup</button></div></div></div>`;
+  document.body.append(el);
+  tur = {el, langkah, i: 0};
+  $('#tBalik', el).onclick = () => { tur.i--; lukisLangkah(); };
+  $('#tTerus', el).onclick = () => { if (++tur.i >= langkah.length) tamatTur(); else lukisLangkah(); };
+  $('#tTutup', el).onclick = tamatTur;
+  lukisLangkah();
+  $('#tTerus', el).focus();
+}
+
+function lukisLangkah() {
+  const {el, langkah, i} = tur, [sel, teks] = langkah[i];
+  const sasar = sel && $(sel);
+  if (sasar) sasar.scrollIntoView({block: 'center', inline: 'nearest'});
+  kedudukan();
+  $$('.dots i', el).forEach((d, n) => d.classList.toggle('on', n === i));
+  $('#tBalik', el).hidden = i === 0;
+  $('#tTerus', el).textContent = i === langkah.length - 1 ? 'Faham!' : 'Seterusnya';
+  // kesan menaip + mulut bergerak
+  clearInterval(tur.taip);
+  const ayat = $('#ayat', el), guide = $('#guide', el);
+  let n = 0;
+  guide.classList.add('talking');
+  ayat.setAttribute('aria-label', teks);
+  tur.taip = setInterval(() => {
+    n += 2; ayat.textContent = teks.slice(0, n);
+    if (n >= teks.length) { clearInterval(tur.taip); guide.classList.remove('talking'); }
+  }, 24);
+}
+
+function kedudukan() {
+  if (!tur) return;
+  const sel = tur.langkah[tur.i][0], s = $('#spot', tur.el), e = sel && $(sel);
+  if (!e) { Object.assign(s.style, {top: '50%', left: '50%', width: '0px', height: '0px', borderColor: 'transparent'}); $('#guide', tur.el).classList.remove('atas'); return; }
+  const r = e.getBoundingClientRect();
+  const atas = Math.max(r.top - 6, 4), bawah = Math.min(r.bottom + 6, innerHeight - 4);
+  Object.assign(s.style, {top: atas + 'px', left: Math.max(r.left - 6, 4) + 'px', width: Math.min(r.width + 12, innerWidth - 8) + 'px', height: Math.max(bawah - atas, 0) + 'px', borderColor: '#fff'});
+  $('#guide', tur.el).classList.toggle('atas', (r.top + r.bottom) / 2 > innerHeight / 2);
+}
+function tamatTur() { if (!tur) return; clearInterval(tur.taip); tur.el.remove(); tur = null; }
+addEventListener('resize', kedudukan);
+addEventListener('scroll', kedudukan, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') tamatTur(); });
+
+/* Maskot di setiap halaman; panduan automatik pada lawatan pertama setiap modul */
+function pasangMaskot() {
+  $('#mascot').hidden = !me;
+  if (!me) return;
+  const k = kunciPanduan();
+  $('#mascot').innerHTML = jururawat(PANDUAN[k].siapa) + '<span>Tunjuk cara</span>';
+  $('#mascot').onclick = () => mulaTur(k);
+  const tanda = `ndh-panduan-${me.id}-${k}`;
+  if (!sudahLihat(tanda) && !dlg.open) { tandaLihat(tanda); mulaTur(k); }
+}
+
+/* ---------- animasi nombor & carta ---------- */
+function kiraNaik(el) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  $$('.stat b', el).forEach(b => {
+    const teks = b.textContent, akhir = parseInt(teks, 10), akhiran = teks.replace(/^\d+/, '');
+    if (!akhir) return;
+    const mula = performance.now();
+    const gerak = t => { const x = Math.min((t - mula) / 700, 1); b.textContent = Math.round(akhir * x) + akhiran; if (x < 1) requestAnimationFrame(gerak); };
+    requestAnimationFrame(gerak);
+  });
+}
+function cartaGaris(tren) {
+  if (!tren.length) return '<p class="meta">Tiada data.</p>';
+  const max = Math.max(1, ...tren.map(t => t.jumlah));
+  const x = i => tren.length === 1 ? 300 : 25 + i * 550 / (tren.length - 1), y = v => 140 - v / max * 110;
+  let d = `M${x(0)} ${y(tren[0].jumlah)}`;
+  for (let i = 1; i < tren.length; i++) { const c = (x(i - 1) + x(i)) / 2; d += ` C${c} ${y(tren[i - 1].jumlah)} ${c} ${y(tren[i].jumlah)} ${x(i)} ${y(tren[i].jumlah)}`; }
+  const jarak = Math.ceil(tren.length / 16);
+  return `<svg class="chart" viewBox="0 0 600 170" role="img" aria-label="Trend pengguna log masuk bulan ini">
+    <path d="${d} L${x(tren.length - 1)} 145 L${x(0)} 145 Z" fill="#f7a1f333"/><path class="line" pathLength="1" d="${d}"/>
+    ${tren.map((t, i) => `<circle cx="${x(i)}" cy="${y(t.jumlah)}" r="5" fill="#7c3aed"><title>${t.tarikh.slice(8)}hb: ${t.jumlah} pengguna</title></circle>${i % jarak ? '' : `<text x="${x(i)}" y="${y(t.jumlah) - 11}">${t.jumlah}</text><text x="${x(i)}" y="163">${t.tarikh.slice(8)}</text>`}`).join('')}</svg>`;
+}
+
+/* ---------- cara guna modul (Dashboard, selepas log masuk) ---------- */
+const DEMO = [
+  ['dashboard', 'Dashboard', 'aina', ['Buka menu Dashboard', 'Semak ringkasan dan makluman penting', 'Lihat iklan kursus dan daftar']],
+  ['sistem', 'Sistem Kejururawatan', 'aina', ['Buka menu Sistem Kejururawatan', 'Cari nama sistem', 'Tekan "Buka sistem"']],
+  ['takwim', 'Takwim', 'amir', ['Pilih bulan', 'Tapis Latihan atau Program', 'Tekan acara untuk butiran']],
+  ['aduan', 'Aduan & Cadangan', 'aina', ['Tekan "Hantar baharu"', 'Isi jenis, tajuk dan butiran', 'Semak status dan maklum balas']],
+  ['laporan', 'Bancian Harian', 'amir', ['Pilih tarikh', 'Semak siapa sudah dan belum log masuk', 'Muat turun CSV atau cetak']],
+  ['tetapan', 'Tetapan', 'amir', ['Daftar pengguna', 'Pilih peranan', 'Tandakan akses modul dan simpan']]
+];
+function bahagianCara(el) {
+  const senarai = DEMO.filter(([k]) => HALAMAN[k].ok());
+  el.insertAdjacentHTML('beforeend', `<section class="explore" id="jelajah"><h2>Tekan modul untuk lihat cara guna</h2><div class="feat">${senarai.map(([k, n]) => `<button type="button"><span class="ico">${ikon(k)}</span>${n}</button>`).join('')}</div><div class="demo"></div></section>`);
+  const butang = $$('#jelajah .feat button', el);
+  const pilih = n => {
+    const [, nama, siapa, langkah] = senarai[n];
+    butang.forEach((b, i) => { b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', i === n); });
+    $('#jelajah .demo', el).innerHTML = `${jururawat(siapa)}<div><h3>Cara guna: ${nama}</h3><ol style="margin-top:12px">${langkah.map((l, i) => `<li style="animation-delay:${i * .25}s">${l}</li>`).join('')}</ol></div>`;
+  };
+  butang.forEach((b, i) => b.onclick = () => pilih(i));
+  pilih(0);
+}
+function binaHalamanAwam() {
+  $('#greetNurse').innerHTML = jururawat('aina');
+  $('#greetBtn').onclick = () => mulaTur('login');
+  pasangMaskot();
+}
+
+/* ---------- dialog & borang ---------- */
+const dlg = $('#dlg');
+function dialog(html, {tutup = true} = {}) {
+  dlg.innerHTML = html;
+  dlg.oncancel = e => { if (!tutup) e.preventDefault(); };
+  if (!dlg.open) dlg.showModal();
+  $$('[data-close]', dlg).forEach(b => b.onclick = () => dlg.close());
+}
+function medan([k, label, jenis = 'text', opt], v = {}) {
+  const val = esc(v[k]), id = 'f_' + k, req = label.endsWith('*') ? 'required' : '';
+  if (jenis === 'check') return `<label class="check"><input type="checkbox" id="${id}" name="${k}"> ${label}</label>`;
+  let input;
+  if (jenis === 'textarea') input = `<textarea id="${id}" name="${k}" rows="4" ${req}>${val}</textarea>`;
+  else if (jenis === 'select') input = `<select id="${id}" name="${k}" ${req}>${opt.map(o => { const [a, b] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(a)}" ${a === v[k] ? 'selected' : ''}>${esc(b)}</option>`; }).join('')}</select>`;
+  else input = `<input id="${id}" name="${k}" type="${jenis}" value="${val}" ${req}>`;
+  return `<label for="${id}">${label}</label>${input}`;
+}
+function borang(tajuk, senaraiMedan, nilai, hantar, opts = {}) {
+  const petua = tajuk.includes('kata laluan') ? 'Pilih kata laluan yang hanya anda tahu. Jangan kongsi dengan sesiapa.' : 'Isi ruangan bertanda * dahulu, kemudian tekan butang di bawah.';
+  dialog(`<form><div class="tip">${jururawat()}<p>${petua}</p></div><h3>${esc(tajuk)}</h3>${opts.nota ? `<p class="meta">${opts.nota}</p>` : ''}${senaraiMedan.map(m => medan(m, nilai)).join('')}
+    <div class="err" hidden></div><div class="acts"><button class="btn">${opts.butang || 'Simpan'}</button>${opts.tutup === false ? '<button type="button" class="btn ghost" data-logout>Log keluar</button>' : '<button type="button" class="btn ghost" data-close>Batal</button>'}</div></form>`, opts);
+  const f = $('form', dlg), lo = $('[data-logout]', dlg);
+  if (lo) lo.onclick = logKeluar;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    const b = $('button', f); b.disabled = true;
+    try { await hantar(d); } catch (x) { const el = $('.err', f); el.textContent = x.message; el.hidden = false; b.disabled = false; }
+  };
+}
+function sahkan(mesej, fn) {
+  dialog(`<div class="tip">${jururawat()}<p>Semak dahulu sebelum teruskan ya.</p></div><h3>Sahkan</h3><p>${esc(mesej)}</p><div class="acts"><button class="btn danger" id="ya">Ya, teruskan</button><button class="btn ghost" data-close>Batal</button></div>`);
+  $('#ya', dlg).onclick = async () => { dlg.close(); try { await fn(); } catch (e) { gagal(e); } };
+}
+
+/* ---------- kandungan: makluman, iklan, pautan, takwim ---------- */
+const BORANG = {
+  Makluman: () => [['tajuk','Tajuk*'],['kandungan','Kandungan*','textarea'],['keutamaan','Keutamaan','select',['Biasa','Penting']],['tarikhTamat','Papar sehingga','date']],
+  Iklan: () => [['tajuk','Tajuk kursus/program*'],['keterangan','Keterangan','textarea'],['imej','Pautan poster (URL imej atau Google Drive)','url'],['pautan','Pautan pendaftaran','url'],['tarikhTamat','Papar sehingga','date']],
+  Pautan: () => [['nama','Nama sistem*'],['url','Alamat URL*','url'],['kategori','Kategori'],['keterangan','Keterangan'],['susunan','Susunan (nombor)','number']],
+  Takwim: () => [['kategori','Kategori*','select',['Latihan','Program'].filter(k => can('takwim.' + k.toLowerCase(), 'tambah') || can('takwim.' + k.toLowerCase(), 'ubah'))],['tajuk','Tajuk*'],['tarikhMula','Tarikh mula*','date'],['tarikhTamat','Tarikh tamat','date'],['masa','Masa (cth. 8.00 pagi – 5.00 petang)'],['tempat','Tempat'],['penganjur','Penganjur'],['keterangan','Keterangan','textarea']]
+};
+function editRekod(jenis, rekod = {}) {
+  borang((rekod.id ? 'Ubah ' : 'Tambah ') + jenis.toLowerCase(), BORANG[jenis](), rekod, async d => {
+    await api('simpan', {jenis, rekod: {...d, id: rekod.id}});
+    dlg.close(); toast('Disimpan.'); papar();
+  });
+}
+const padamRekod = (jenis, r) => sahkan(`Padam "${r.tajuk || r.nama}"?`, async () => { await api('padam', {jenis, id: r.id}); toast('Dipadam.'); papar(); });
+
+const kodRekod = (jenis, r) => ({Makluman: 'dashboard.makluman', Iklan: 'dashboard.iklan', Pautan: 'sistem.pautan'}[jenis] || 'takwim.' + String(r.kategori).toLowerCase());
+let rekodPapar = {};
+function butangRekod(jenis, r) {
+  rekodPapar[r.id] = r;
+  const k = kodRekod(jenis, r);
+  return `<div class="acts">${can(k, 'ubah') ? `<button class="btn ghost sm" data-edit="${jenis}" data-id="${r.id}">Ubah</button>` : ''}${can(k, 'padam') ? `<button class="btn danger sm" data-del="${jenis}" data-id="${r.id}">Padam</button>` : ''}</div>`;
+}
+const butangTambah = (jenis, ada) => ada ? `<button class="btn sm" data-add="${jenis}">+ Tambah</button>` : '';
+function ikatButang(el) {
+  $$('[data-add]', el).forEach(b => b.onclick = () => editRekod(b.dataset.add));
+  $$('[data-edit]', el).forEach(b => b.onclick = () => editRekod(b.dataset.edit, rekodPapar[b.dataset.id]));
+  $$('[data-del]', el).forEach(b => b.onclick = () => padamRekod(b.dataset.del, rekodPapar[b.dataset.id]));
+}
+const kosong = t => `<p class="meta">${t}</p>`;
+
+/* ---------- halaman ---------- */
+const HALAMAN = {
+  dashboard: {nama: 'Dashboard', ok: () => true, async lukis() {
+    const d = await api('dashboard');
+    const stat = (n, t) => `<div class="card stat"><b>${n}</b><span>${t}</span></div>`;
+    return el => {
+      el.innerHTML = `<div class="stats">${stat(d.jumlahAcara, 'Latihan & program akan datang')}${stat(d.jumlahPautan, 'Pautan sistem')}${stat(d.aduanSaya, 'Aduan saya belum selesai')}${d.logMasukHariIni != null ? stat(d.logMasukHariIni, 'Pengguna log masuk hari ini') : ''}</div>
+      <div class="cols">
+        <div class="card"><div class="head"><h3>Makluman</h3>${butangTambah('Makluman', can('dashboard.makluman', 'tambah'))}</div>
+          ${d.makluman.map(m => `<div class="item">${m.keutamaan === 'Penting' ? '<span class="tag hot">Penting</span> ' : ''}<b>${esc(m.tajuk)}</b><p class="pre">${esc(m.kandungan)}</p><div class="meta">${tarikh(m.dicipta)} · ${esc(m.olehNama)}</div>${butangRekod('Makluman', m)}</div>`).join('') || kosong('Tiada makluman buat masa ini.')}</div>
+        <div class="card"><div class="head"><h3>Akan datang</h3></div>
+          ${d.acara.map(e => `<div class="item"><span class="tag ${e.kategori === 'Program' ? 'hot' : ''}">${esc(e.kategori)}</span> <b>${esc(e.tajuk)}</b><div class="meta">${julat(e)} · ${esc(e.tempat)}</div></div>`).join('') || kosong('Tiada acara dijadualkan.')}</div>
+      </div>
+      <div class="head" style="margin-top:24px"><h3>Iklan kursus &amp; program</h3>${butangTambah('Iklan', can('dashboard.iklan', 'tambah'))}</div>
+      <div class="grid">${d.iklan.map(i => `<div class="card">${i.imej ? `<a href="${safeUrl(i.imej)}" target="_blank" rel="noopener noreferrer"><img class="poster" src="${safeUrl(imej(i.imej))}" alt="Poster ${esc(i.tajuk)}" referrerpolicy="no-referrer"></a>` : ''}<b>${esc(i.tajuk)}</b><p class="pre">${esc(i.keterangan)}</p>${i.pautan ? `<p style="margin-top:8px"><a class="btn sm" href="${safeUrl(i.pautan)}" target="_blank" rel="noopener noreferrer">Daftar / maklumat</a></p>` : ''}${butangRekod('Iklan', i)}</div>`).join('') || kosong('Tiada iklan buat masa ini.')}</div>`;
+    };
+  }},
+
+  sistem: {nama: 'Sistem Kejururawatan', ok: () => can('sistem.pautan'), async lukis() {
+    const list = (await api('senarai', {jenis: 'Pautan'})).sort((a, b) => (+a.susunan || 999) - (+b.susunan || 999) || a.nama.localeCompare(b.nama));
+    return el => {
+      el.innerHTML = `<div class="head"><input id="cari" placeholder="Cari sistem…" style="max-width:320px">${butangTambah('Pautan', can('sistem.pautan', 'tambah'))}</div><div id="hasil"></div>`;
+      const lukis = () => {
+        const q = $('#cari', el).value.toLowerCase(), groups = {};
+        list.filter(p => (p.nama + p.kategori + p.keterangan).toLowerCase().includes(q)).forEach(p => (groups[p.kategori || 'Umum'] ||= []).push(p));
+        $('#hasil', el).innerHTML = Object.entries(groups).map(([k, v]) => `<div class="head"><h3>${esc(k)}</h3></div><div class="grid">${v.map(p => `<div class="card"><b>${esc(p.nama)}</b><p class="meta">${esc(p.keterangan)}</p><div class="acts"><a class="btn sm" href="${safeUrl(p.url)}" target="_blank" rel="noopener noreferrer">Buka sistem ↗</a></div>${butangRekod('Pautan', p)}</div>`).join('')}</div>`).join('') || kosong('Tiada pautan dijumpai.');
+        ikatButang($('#hasil', el));
+      };
+      $('#cari', el).oninput = lukis; lukis();
+    };
+  }},
+
+  takwim: {nama: 'Takwim Latihan & Program', ok: () => can('takwim.latihan') || can('takwim.program'), bulan: null, tapis: 'Semua', async lukis() {
+    const semua = await api('senarai', {jenis: 'Takwim'});
+    this.bulan ||= hariIni().slice(0, 7);
+    return el => {
+      const [y, m] = this.bulan.split('-').map(Number);
+      const list = semua.filter(e => this.tapis === 'Semua' || e.kategori === this.tapis).sort((a, b) => a.tarikhMula < b.tarikhMula ? -1 : 1);
+      const iso = d => `${this.bulan}-${String(d).padStart(2, '0')}`;
+      const hari = new Date(y, m, 0).getDate(), mula = new Date(y, m - 1, 1).getDay();
+      const bulanIni = list.filter(e => e.tarikhMula <= iso(hari) && (e.tarikhTamat || e.tarikhMula) >= iso(1));
+      let sel = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'].map(h => `<div class="h">${h}</div>`).join('') + '<div></div>'.repeat(mula);
+      for (let d = 1; d <= hari; d++) {
+        const t = iso(d);
+        sel += `<div class="day ${t === hariIni() ? 'today' : ''}">${d}${bulanIni.filter(e => e.tarikhMula <= t && (e.tarikhTamat || e.tarikhMula) >= t).map(e => `<button class="ev ${e.kategori === 'Program' ? 'p' : ''}" data-ev="${e.id}" title="${esc(e.tajuk)}">${esc(e.tajuk)}</button>`).join('')}</div>`;
+      }
+      el.innerHTML = `<div class="head"><div class="acts" style="margin:0"><button class="btn ghost sm" data-m="-1" aria-label="Bulan sebelum">‹</button><h3>${new Date(y, m - 1).toLocaleDateString('ms-MY', {month: 'long', year: 'numeric'})}</h3><button class="btn ghost sm" data-m="1" aria-label="Bulan seterusnya">›</button></div>
+        <div class="acts" style="margin:0"><select id="tapis" style="width:auto">${['Semua','Latihan','Program'].map(k => `<option ${k === this.tapis ? 'selected' : ''}>${k}</option>`).join('')}</select>${butangTambah('Takwim', can('takwim.latihan', 'tambah') || can('takwim.program', 'tambah'))}</div></div>
+        <div class="cal">${sel}</div>
+        <div class="card" style="margin-top:16px">${bulanIni.map(e => `<div class="item" id="e${e.id}"><span class="tag ${e.kategori === 'Program' ? 'hot' : ''}">${esc(e.kategori)}</span> <b>${esc(e.tajuk)}</b><div class="meta">${julat(e)} ${esc(e.masa)} · ${esc(e.tempat)} · ${esc(e.penganjur)}</div><p class="pre">${esc(e.keterangan)}</p>${butangRekod('Takwim', e)}</div>`).join('') || kosong('Tiada latihan atau program pada bulan ini.')}</div>`;
+      const semulaLukis = () => { this.paparan(el); ikatButang(el); };
+      $$('[data-m]', el).forEach(b => b.onclick = () => { const n = new Date(y, m - 1 + +b.dataset.m, 1); this.bulan = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`; semulaLukis(); });
+      $('#tapis', el).onchange = e => { this.tapis = e.target.value; semulaLukis(); };
+      $$('[data-ev]', el).forEach(b => b.onclick = () => $('#e' + b.dataset.ev, el).scrollIntoView({behavior: 'smooth', block: 'center'}));
+      this.paparan = this.fn;
+    };
+  }},
+
+  aduan: {nama: 'Aduan / Pertanyaan / Cadangan', ok: () => can('aduan.hantar') || can('aduan.urus'), skop: null, async lukis() {
+    if (!this.skop || (this.skop === 'saya' && !can('aduan.hantar')) || (this.skop === 'semua' && !can('aduan.urus'))) this.skop = can('aduan.hantar') ? 'saya' : 'semua';
+    const list = await api('senaraiAduan', {skop: this.skop});
+    const semua = this.skop === 'semua';
+    return el => {
+      const tag = s => `<span class="tag ${s === 'Baharu' ? 'hot' : s === 'Selesai' ? '' : 'wait'}">${esc(s)}</span>`;
+      el.innerHTML = `<div class="tabs">${can('aduan.hantar') ? `<button data-s="saya" class="${semua ? '' : 'on'}">Rekod saya</button>` : ''}${can('aduan.urus') ? `<button data-s="semua" class="${semua ? 'on' : ''}">Urus semua</button>` : ''}</div>
+        <div class="head"><h3>${list.length} rekod</h3>${can('aduan.hantar', 'tambah') ? '<button class="btn sm" id="baru">+ Hantar baharu</button>' : ''}</div>
+        <div class="card">${list.map(a => `<div class="item">${tag(a.status)} <b>${esc(a.tajuk)}</b><div class="meta">${esc(a.noRujukan)} · ${esc(a.jenis)} · ${tarikh(a.dicipta)}${semua ? ` · ${esc(a.nama)} (${esc(a.unit)})` : ''}</div><p class="pre">${esc(a.butiran)}</p>
+          ${a.maklumBalas ? `<p class="pre" style="background:var(--mint);border-radius:10px;padding:10px;margin-top:8px"><b>Maklum balas (${esc(a.dibalasOleh)}):</b> ${esc(a.maklumBalas)}</p>` : ''}
+          ${semua ? `<div class="acts">${can('aduan.urus', 'ubah') ? `<button class="btn ghost sm" data-balas="${a.id}">Balas / kemas kini</button>` : ''}${can('aduan.urus', 'padam') ? `<button class="btn danger sm" data-buang="${a.id}">Padam</button>` : ''}</div>` : ''}</div>`).join('') || kosong('Tiada rekod.')}</div>`;
+      $$('[data-s]', el).forEach(b => b.onclick = () => { this.skop = b.dataset.s; papar(); });
+      const baru = $('#baru', el);
+      if (baru) baru.onclick = () => borang('Hantar aduan / pertanyaan / cadangan', [['jenis','Jenis*','select',['Aduan','Pertanyaan','Cadangan']],['tajuk','Tajuk*'],['butiran','Butiran*','textarea'],['tanpaNama','Sembunyikan nama saya daripada pengurus aduan','check']], {}, async d => {
+        const r = await api('hantarAduan', d); dlg.close(); toast('Dihantar. No. rujukan: ' + r.noRujukan); this.skop = 'saya'; papar();
+      }, {butang: 'Hantar', nota: 'Jangan masukkan maklumat pesakit.'});
+      const cari = id => list.find(a => a.id === id);
+      $$('[data-balas]', el).forEach(b => b.onclick = () => { const a = cari(b.dataset.balas); borang('Maklum balas ' + a.noRujukan, [['status','Status','select',['Baharu','Dalam tindakan','Selesai']],['maklumBalas','Maklum balas','textarea']], a, async d => { await api('balasAduan', {...d, id: a.id}); dlg.close(); toast('Dikemas kini.'); papar(); }); });
+      $$('[data-buang]', el).forEach(b => b.onclick = () => sahkan('Padam ' + cari(b.dataset.buang).noRujukan + '?', async () => { await api('padamAduan', {id: b.dataset.buang}); papar(); }));
+    };
+  }},
+
+  laporan: {nama: 'Laporan Bancian Harian', ok: () => can('laporan.bancian'), tarikh: null, async lukis() {
+    this.tarikh ||= hariIni();
+    const d = await api('laporanBancian', {tarikh: this.tarikh});
+    return el => {
+      const stat = (n, t) => `<div class="card stat"><b>${n}</b><span>${t}</span></div>`;
+      const jadual = (kepala, baris) => `<div class="scroll"><table><tr>${kepala.map(k => `<th>${k}</th>`).join('')}</tr>${baris.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+      el.innerHTML = `<div class="head"><input type="date" id="tk" value="${d.tarikh}" style="width:auto"><div class="acts" style="margin:0"><button class="btn ghost sm" id="csv">Muat turun CSV</button><button class="btn sm" id="cetak">Cetak / PDF</button></div></div>
+        <h3 style="margin-bottom:12px">Bancian pada ${tarikh(d.tarikh)}</h3>
+        <div class="stats">${stat(d.jumlahMasuk, 'Pengguna log masuk')}${stat(d.belum.length, 'Belum log masuk')}${stat((d.jumlahAktif ? Math.round((d.jumlahAktif - d.belum.length) / d.jumlahAktif * 100) : 0) + '%', 'daripada ' + d.jumlahAktif + ' akaun aktif')}${stat(d.jumlahKali, 'Jumlah sesi log masuk')}</div>
+        <div class="card"><h3>Trend bulan ini (pengguna unik sehari)</h3>${cartaGaris(d.tren)}</div>
+        <div class="card" style="margin-top:16px"><h3>Mengikut unit / wad</h3>${jadual(['Unit / wad', 'Log masuk', 'Akaun aktif'], d.unit.map(u => [u.unit, u.masuk, u.jumlah]))}</div>
+        <div class="card" style="margin-top:16px"><h3>Senarai log masuk</h3>${jadual(['ID', 'Nama', 'Jawatan', 'Unit', 'Masa pertama', 'Masa akhir', 'Kali'], d.senarai.map(p => [p.noPekerja, p.nama, p.jawatan, p.unit, p.pertama, p.akhir, p.kali]))}</div>
+        <div class="card" style="margin-top:16px"><h3>Belum log masuk</h3>${jadual(['ID', 'Nama', 'Jawatan', 'Unit'], d.belum.map(p => [p.noPekerja, p.nama, p.jawatan, p.unit]))}</div>`;
+      $('#tk', el).onchange = e => { this.tarikh = e.target.value; papar(); };
+      $('#cetak', el).onclick = () => window.print();
+      $('#csv', el).onclick = () => {
+        const sel = v => '"' + String(v ?? '').replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"';
+        const rows = [['Tarikh','Status','ID','Nama','Jawatan','Unit','Masa pertama','Masa akhir','Kali'],
+          ...d.senarai.map(p => [d.tarikh,'Log masuk',p.noPekerja,p.nama,p.jawatan,p.unit,p.pertama,p.akhir,p.kali]),
+          ...d.belum.map(p => [d.tarikh,'Belum',p.noPekerja,p.nama,p.jawatan,p.unit,'','',0])];
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(sel).join(',')).join('\r\n')], {type: 'text/csv'}));
+        a.download = 'bancian-' + d.tarikh + '.csv'; a.click(); URL.revokeObjectURL(a.href);
+      };
+    };
+  }},
+
+  tetapan: {nama: 'Tetapan', ok: () => can('tetapan.pengguna') || can('tetapan.peranan'), tab: null, pilih: null, async lukis() {
+    if (!this.tab || !can('tetapan.' + this.tab)) this.tab = can('tetapan.pengguna') ? 'pengguna' : 'peranan';
+    const d = await api(this.tab === 'pengguna' ? 'senaraiPengguna' : 'senaraiPeranan');
+    return el => {
+      el.innerHTML = `<div class="tabs">${[['pengguna','Pengguna'],['peranan','Peranan & Akses']].filter(([k]) => can('tetapan.' + k)).map(([k, n]) => `<button data-t="${k}" class="${k === this.tab ? 'on' : ''}">${n}</button>`).join('')}</div><div id="isi"></div>`;
+      $$('[data-t]', el).forEach(b => b.onclick = () => { this.tab = b.dataset.t; papar(); });
+      this.tab === 'pengguna' ? paparPengguna($('#isi', el), d) : paparPeranan($('#isi', el), d, this);
+    };
+  }}
+};
+
+function tunjukKataLaluan(r) {
+  dialog(`<div class="tip">${jururawat()}<p>Salin sekarang. Ia tidak dipaparkan lagi.</p></div><h3>Kata laluan sementara</h3><p>ID: <b>${esc(r.noPekerja)}</b></p><p style="font-size:22px;margin:10px 0"><code>${esc(r.kataLaluanSementara)}</code></p><p class="meta">Dipaparkan sekali sahaja. Serahkan terus kepada pengguna; mereka wajib menukarnya semasa log masuk.</p><div class="acts"><button class="btn" data-close>Selesai</button></div>`);
+}
+
+function paparPengguna(el, d) {
+  const nama = id => (d.peranan.find(p => p.id === id) || {}).nama || id;
+  const opsyen = d.peranan.filter(p => p.id !== 'admin' || me.peranan === 'admin').map(p => [p.id, p.nama]);
+  const asas = [['nama','Nama penuh*'],['jawatan','Jawatan'],['unit','Unit / wad'],['email','E-mel','email'],['peranan','Peranan*','select',opsyen]];
+  el.innerHTML = `<div class="head"><input id="cari" placeholder="Cari nama, ID atau unit…" style="max-width:320px">${can('tetapan.pengguna','tambah') ? '<button class="btn sm" id="tambah">+ Tambah pengguna</button>' : ''}</div><div class="card scroll"><table><thead><tr><th>ID</th><th>Nama</th><th>Unit</th><th>Peranan</th><th>Status</th><th>Log masuk akhir</th><th></th></tr></thead><tbody></tbody></table></div>`;
+  const lukis = () => {
+    const q = $('#cari', el).value.toLowerCase();
+    $('tbody', el).innerHTML = d.pengguna.filter(u => (u.noPekerja + u.nama + u.unit).toLowerCase().includes(q)).map(u => `<tr><td>${esc(u.noPekerja)}</td><td>${esc(u.nama)}<div class="meta">${esc(u.jawatan)}</div></td><td>${esc(u.unit)}</td><td>${esc(nama(u.peranan))}</td><td><span class="tag ${u.status === 'aktif' ? '' : 'hot'}">${esc(u.status)}</span></td><td>${esc(u.logMasukAkhir)}</td><td>${can('tetapan.pengguna','ubah') && (u.peranan !== 'admin' || me.peranan === 'admin') ? `<button class="btn ghost sm" data-u="${u.id}">Ubah</button> ${u.id !== me.id ? `<button class="btn ghost sm" data-r="${u.id}">Set semula</button>` : ''}` : ''}</td></tr>`).join('');
+    $$('[data-u]', el).forEach(b => b.onclick = () => { const u = d.pengguna.find(x => x.id === b.dataset.u); borang('Ubah ' + u.noPekerja, [...asas, ['status','Status','select',['aktif','tidak aktif']]], u, async f => { await api('simpanPengguna', {...f, id: u.id}); dlg.close(); toast('Disimpan.'); papar(); }); });
+    $$('[data-r]', el).forEach(b => b.onclick = () => sahkan('Set semula kata laluan pengguna ini?', async () => tunjukKataLaluan(await api('setSemulaKataLaluan', {id: b.dataset.r}))));
+  };
+  $('#cari', el).oninput = lukis; lukis();
+  const t = $('#tambah', el);
+  if (t) t.onclick = () => borang('Tambah pengguna', [['noPekerja','ID pekerja*'], ...asas], {peranan: 'user'}, async f => { const r = await api('simpanPengguna', f); await papar(); tunjukKataLaluan(r); });
+}
+
+function paparPeranan(el, d, hal) {
+  const baru = {id: '', nama: '', keterangan: '', kebenaran: {}};
+  const p = hal.pilih === '' ? baru : d.peranan.find(x => x.id === hal.pilih) || d.peranan.find(x => x.id === 'user');
+  const kunci = p.id === 'admin' || !can('tetapan.peranan', p.id ? 'ubah' : 'tambah');
+  const T = ['lihat','tambah','ubah','padam'];
+  el.innerHTML = `<div class="tabs">${d.peranan.map(x => `<button data-p="${x.id}" class="${x.id === p.id ? 'on' : ''}">${esc(x.nama)}</button>`).join('')}${can('tetapan.peranan','tambah') ? `<button data-p="" class="${p.id ? '' : 'on'}">+ Peranan baharu</button>` : ''}</div>
+    <form class="card">${p.id === 'admin' ? '<p class="meta">Admin sentiasa mempunyai akses penuh.</p>' : ''}${medan(['nama','Nama peranan*'], p)}${medan(['keterangan','Keterangan'], p)}
+    <div class="scroll" style="margin-top:14px"><table><tr><th>Modul / Sub modul</th>${T.map(t => `<th>${t[0].toUpperCase() + t.slice(1)}</th>`).join('')}</tr>
+    ${d.modul.map(m => `<tr><td colspan="5" style="background:var(--mint)"><b>${esc(m.nama)}</b></td></tr>${m.sub.map(s => `<tr><td style="padding-left:24px">${esc(s.nama)}</td>${T.map(t => `<td>${s.tindakan.includes(t) ? `<input type="checkbox" data-k="${m.id}.${s.id}" value="${t}" aria-label="${esc(m.nama + ' ' + s.nama + ' ' + t)}" ${(p.kebenaran[m.id + '.' + s.id] || []).includes(t) ? 'checked' : ''} ${kunci ? 'disabled' : ''}>` : '–'}</td>`).join('')}</tr>`).join('')}`).join('')}</table></div>
+    <div class="acts">${kunci ? '' : '<button class="btn">Simpan peranan</button>'}${p.id && !['admin','user'].includes(p.id) && can('tetapan.peranan','padam') ? '<button type="button" class="btn danger" id="buang">Padam peranan</button>' : ''}</div></form>`;
+  $$('[data-p]', el).forEach(b => b.onclick = () => { hal.pilih = b.dataset.p; paparPeranan(el, d, hal); });
+  $('form', el).onsubmit = async e => {
+    e.preventDefault();
+    const kebenaran = {};
+    $$('[data-k]:checked', el).forEach(c => (kebenaran[c.dataset.k] ||= []).push(c.value));
+    try { const r = await api('simpanPeranan', {id: p.id, nama: $('#f_nama', el).value, keterangan: $('#f_keterangan', el).value, kebenaran}); hal.pilih = r.id; toast('Peranan disimpan.'); papar(); } catch (x) { gagal(x); }
+  };
+  const buang = $('#buang', el);
+  if (buang) buang.onclick = () => sahkan('Padam peranan ' + p.nama + '?', async () => { await api('padamPeranan', {id: p.id}); hal.pilih = null; papar(); });
+}
+
+/* ---------- rangka aplikasi ---------- */
+let giliran = 0;
+async function papar() {
+  const h = HALAMAN[page], no = ++giliran;
+  tamatTur();
+  $('#title').textContent = h.nama;
+  $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.page === page));
+  try {
+    const fn = await h.lukis();
+    if (no !== giliran || !me) return;
+    h.fn = h.paparan = fn;
+    rekodPapar = {};
+    const el = $('#view');
+    fn(el);
+    ikatButang(el);
+    if (page === 'dashboard') bahagianCara(el);
+    // animasi masuk hanya apabila bertukar halaman
+    if (el.dataset.page !== kunciPanduan()) { el.dataset.page = kunciPanduan(); el.classList.remove('masuk'); void el.offsetWidth; el.classList.add('masuk'); kiraNaik(el); }
+    pasangMaskot();
+  } catch (e) { gagal(e); }
+}
+
+function mula(profil) {
+  me = profil;
+  $('#public').hidden = true; $('#app').hidden = false;
+  $('#who').textContent = me.nama + (me.unit ? ' · ' + me.unit : '');
+  $('#nav').innerHTML = Object.entries(HALAMAN).filter(([, h]) => h.ok()).map(([k, h]) => `<button data-page="${k}">${ikon(k)}<span>${h.nama}</span></button>`).join('');
+  $$('#nav button').forEach(b => b.onclick = () => { page = b.dataset.page; $('#view').innerHTML = ''; $('#app').classList.remove('buka'); papar(); });
+  page = 'dashboard';
+  if (me.wajibTukar) tukarKataLaluan(true); else papar();
+}
+
+function tukarKataLaluan(wajib) {
+  borang('Tukar kata laluan', [['lama','Kata laluan semasa*','password'],['baru','Kata laluan baharu*','password'],['sahkan','Ulang kata laluan baharu*','password']], {}, async d => {
+    if (d.baru !== d.sahkan) throw new Error('Ulangan kata laluan tidak sepadan.');
+    me = await api('tukarKataLaluan', d);
+    dlg.close(); toast('Kata laluan ditukar.'); if (wajib) papar();
+  }, {tutup: !wajib, nota: 'Sekurang-kurangnya 8 aksara, mengandungi huruf dan nombor.'});
+}
+
+function keluar() {
+  store.set(null); me = null;
+  tamatTur(); delete $('#view').dataset.page; $('#app').classList.remove('buka');
+  if (dlg.open) dlg.close();
+  dlg.innerHTML = ''; $('#view').innerHTML = ''; $('#nav').innerHTML = '';
+  HALAMAN.takwim.bulan = HALAMAN.aduan.skop = HALAMAN.laporan.tarikh = HALAMAN.tetapan.tab = HALAMAN.tetapan.pilih = null;
+  $('#app').hidden = true; $('#public').hidden = false;
+  pasangMaskot();
+}
+async function logKeluar() { try { await api('logKeluar'); } catch {} keluar(); }
+
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const b = $('#loginBtn'), er = $('#loginErr');
+  b.disabled = true; b.textContent = 'Sedang disahkan…'; er.hidden = true;
+  try {
+    const r = await api('logMasuk', {noPekerja: $('#uid').value, kataLaluan: $('#pwd').value});
+    store.set(r.token); $('#loginForm').reset(); mula(r.profil);
+  } catch (x) { er.textContent = x.message; er.hidden = false; }
+  b.disabled = false; b.textContent = 'Log masuk';
+};
+$('#outBtn').onclick = logKeluar;
+$('#menuBtn').onclick = () => $('#app').classList.add('buka');
+$('#closeBtn').onclick = () => $('#app').classList.remove('buka');
+binaHalamanAwam();
+$('#pwBtn').onclick = () => tukarKataLaluan(false);
+$$('.year').forEach(e => e.textContent = new Date().getFullYear());
+if (CFG.LOGO_URL) $$('.logo').forEach(s => { const i = new Image(); i.src = CFG.LOGO_URL; i.alt = 'Logo'; i.className = 'logo'; s.replaceWith(i); });
+if (store.get()) api('sesi').then(mula).catch(() => keluar());
+</script>
+</body>
+</html>
