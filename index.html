@@ -186,6 +186,7 @@ dialog::backdrop{background:#3b2a6b77;backdrop-filter:blur(4px)}
 .ikonbox .sico{width:68px;height:68px;border-radius:18px;border:1.5px dashed var(--line)}
 .ikonbox p{margin-top:6px}
 .app.kunci aside,.app.kunci main{visibility:hidden}
+.pautan{background:none;border:0;padding:0;color:var(--teal-d);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr}
  .hero .login{order:-1}
@@ -225,7 +226,8 @@ dialog::backdrop{background:#3b2a6b77;backdrop-filter:blur(4px)}
       <label for="pwd">Kata laluan</label><input id="pwd" type="password" autocomplete="current-password" required>
       <div class="err" id="loginErr" hidden></div>
       <button class="btn" id="loginBtn">Log masuk</button>
-      <p class="note">Untuk kakitangan yang berdaftar sahaja. Terlupa kata laluan? Hubungi pentadbir sistem.</p>
+      <p class="note">Untuk kakitangan yang berdaftar sahaja.</p>
+      <p class="note" style="margin-top:6px"><button type="button" class="pautan" id="lupaBtn">Lupa kata laluan?</button></p>
     </form>
   </div>
   <footer>© <span class="year"></span> Unit Kejururawatan, Hospital Tengku Permaisuri Norashikin, Kajang</footer>
@@ -357,7 +359,8 @@ const PANDUAN = {
     [null, 'Assalamualaikum dan selamat datang! Saya Jururawat Aina. Jom saya tunjukkan cara log masuk.'],
     ['#uid', 'Langkah 1: Taip ID pekerja anda di sini.'],
     ['#pwd', 'Langkah 2: Taip kata laluan. Kali pertama, guna kata laluan sementara daripada pentadbir.'],
-    ['#loginBtn', 'Langkah 3: Tekan Log masuk. Jika diminta, tukar kata laluan sementara itu.']]},
+    ['#loginBtn', 'Langkah 3: Tekan Log masuk. Anda akan diminta menetapkan kata laluan baharu pada kali pertama.'],
+    ['#lupaBtn', 'Terlupa kata laluan? Tekan di sini dan kata laluan sementara akan dihantar ke e-mel anda.']]},
   dashboard: {siapa: 'aina', langkah: () => [
     [null, 'Ini Dashboard. Di sini anda nampak ringkasan hari ini.'],
     ['.stats', 'Langkah 1: Semak angka ringkasan seperti acara akan datang dan aduan anda.'],
@@ -582,7 +585,7 @@ function medan([k, label, jenis = 'text', opt], v = {}) {
   return `<label for="${id}">${label}</label>${input}`;
 }
 function borang(tajuk, senaraiMedan, nilai, hantar, opts = {}) {
-  const petua = tajuk.includes('kata laluan') ? 'Pilih kata laluan yang hanya anda tahu. Jangan kongsi dengan sesiapa.' : 'Isi ruangan bertanda * dahulu, kemudian tekan butang di bawah.';
+  const petua = tajuk.startsWith('Lupa') ? 'Masukkan ID pekerja dan e-mel yang didaftarkan. Kata laluan sementara akan dihantar ke e-mel itu.' : tajuk.includes('kata laluan') ? 'Pilih kata laluan yang hanya anda tahu. Jangan kongsi dengan sesiapa.' : 'Isi ruangan bertanda * dahulu, kemudian tekan butang di bawah.';
   dialog(`<form><div class="tip">${jururawat()}<p>${petua}</p></div><h3>${esc(tajuk)}</h3>${opts.nota ? `<p class="meta">${opts.nota}</p>` : ''}${senaraiMedan.map(m => medan(m, nilai)).join('')}
     <div class="err" hidden></div><div class="acts"><button class="btn">${opts.butang || 'Simpan'}</button>${opts.tutup === false ? '<button type="button" class="btn ghost" data-logout>Log keluar</button>' : '<button type="button" class="btn ghost" data-close>Batal</button>'}</div></form>`, opts);
   ikatIkon(dlg);
@@ -965,6 +968,10 @@ $('#loginForm').onsubmit = async e => {
   } catch (x) { er.textContent = x.message; er.hidden = false; }
   b.disabled = false; b.textContent = 'Log masuk';
 };
+$('#lupaBtn').onclick = () => borang('Lupa kata laluan', [['noPekerja', 'ID pekerja*'], ['email', 'E-mel berdaftar*', 'email']], {noPekerja: $('#uid').value}, async d => {
+  const r = await api('lupaKataLaluan', d);
+  dialog(`<div class="tip">${jururawat('aina')}<p>Permohonan diterima.</p></div><h3>Semak e-mel anda</h3><p>${esc(r.mesej)}</p><p class="meta">Kata laluan sementara sah selama 24 jam. Selepas log masuk, anda terus diminta menetapkan kata laluan baharu.</p><div class="acts"><button class="btn" data-close>Faham</button></div>`);
+}, {butang: 'Hantar kata laluan sementara'});
 $('#outBtn').onclick = logKeluar;
 $('#menuBtn').onclick = () => $('#app').classList.add('buka');
 $('#closeBtn').onclick = () => $('#app').classList.remove('buka');
