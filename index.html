@@ -160,6 +160,22 @@ dialog::backdrop{background:#3b2a6b77;backdrop-filter:blur(4px)}
 #guide .dots i.on{width:22px;background:var(--teal)}
 #guide .acts{margin-top:4px}
 
+
+/* skrin loading */
+#loader{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#f4f0fecc;backdrop-filter:blur(8px);display:none;place-items:center;overflow:hidden}
+#loader:popover-open,#loader.on{display:grid;animation:fade .25s}
+#loader::backdrop{background:none}
+@keyframes fade{from{opacity:0}}
+.ld{text-align:center;display:grid;justify-items:center;gap:6px;padding:20px}
+.ld .nurse{width:150px}
+.ld .ring{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.ld .ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:5px solid #e4dbfb;border-top-color:#7c3aed;border-right-color:#f7a1f3;animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld .ecg{width:210px;height:44px}
+.ld .ecg path{fill:none;stroke:#7c3aed;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120 200;animation:ecg 1.6s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:-320}}
+.ld b{color:var(--navy);font-size:17px}
+.ld small{color:var(--muted);min-height:1.4em}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr}
  .hero .login{order:-1}
@@ -182,6 +198,7 @@ dialog::backdrop{background:#3b2a6b77;backdrop-filter:blur(4px)}
 </head>
 <body>
 <div id="busy" hidden></div>
+<div id="loader" popover="manual" role="status" aria-live="polite" aria-label="Sedang memuatkan"></div>
 
 <!-- ===== HALAMAN AWAM + LOG MASUK ===== -->
 <div id="public">
@@ -245,8 +262,32 @@ const store = {
 let me = null, page = 'dashboard', pending = 0;
 const can = (kod, t = 'lihat') => !!me && (me.kebenaran[kod] || []).includes(t);
 
-async function api(tindakan, data = {}) {
-  $('#busy').hidden = false; pending++;
+
+/* ---------- skrin loading ---------- */
+const AYAT_LOAD = ['Menyediakan data anda…', 'Menyemak rekod terkini…', 'Sekejap lagi ya…', 'Pelayan sedang bangun, harap sabar…'];
+let loadTimer, loadAyat, loadMula = 0, loadTunjuk = false;
+function loaderOn(segera) {
+  if (loadTunjuk) return;
+  const buka = () => {
+    const L = $('#loader');
+    if (!L.firstChild) L.innerHTML = `<div class="ld"><div class="ring">${jururawat('aina')}</div><svg class="ecg" viewBox="0 0 210 44" aria-hidden="true"><path d="M0 24h60l8-14 10 30 10-34 8 18h114"/></svg><b>Nursing Digital Hub</b><small id="ldAyat">${AYAT_LOAD[0]}</small></div>`;
+    L.classList.add('on'); try { L.showPopover(); } catch {}
+    loadTunjuk = true; loadMula = Date.now();
+    let n = 0; const a = $('#ldAyat'); a.textContent = AYAT_LOAD[0];
+    $('#loader .nurse').parentElement.classList.add('talking');
+    loadAyat = setInterval(() => { a.textContent = AYAT_LOAD[++n % AYAT_LOAD.length]; }, 2200);
+  };
+  segera ? buka() : loadTimer = setTimeout(buka, 400); // tidak muncul untuk permintaan pantas
+}
+function loaderOff() {
+  clearTimeout(loadTimer);
+  if (!loadTunjuk) return;
+  // paparan sekurang-kurangnya 600ms supaya tidak berkelip
+  setTimeout(() => { if (pending) return; clearInterval(loadAyat); const L = $('#loader'); L.classList.remove('on'); try { L.hidePopover(); } catch {} loadTunjuk = false; }, Math.max(0, 600 - (Date.now() - loadMula)));
+}
+
+async function api(tindakan, data = {}, segera = false) {
+  $('#busy').hidden = false; if (!pending++) loaderOn(segera);
   try {
     let j;
     try {
@@ -256,7 +297,7 @@ async function api(tindakan, data = {}) {
     } catch { throw new Error('Tidak dapat berhubung dengan pelayan. Semak internet atau tetapan API_URL.'); }
     if (!j.ok) { if (j.sesiTamat) keluar(); throw new Error(j.ralat); }
     return j.data;
-  } finally { if (!--pending) $('#busy').hidden = true; }
+  } finally { if (!--pending) { $('#busy').hidden = true; loaderOff(); } }
 }
 
 let toastTimer;
@@ -764,7 +805,7 @@ binaHalamanAwam();
 $('#pwBtn').onclick = () => tukarKataLaluan(false);
 $$('.year').forEach(e => e.textContent = new Date().getFullYear());
 if (CFG.LOGO_URL) $$('.logo').forEach(s => { const i = new Image(); i.src = CFG.LOGO_URL; i.alt = 'Logo'; i.className = 'logo'; s.replaceWith(i); });
-if (store.get()) api('sesi').then(mula).catch(() => keluar());
+if (store.get()) api('sesi', {}, true).then(mula).catch(() => keluar());
 </script>
 </body>
 </html>
