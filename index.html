@@ -186,6 +186,8 @@ dialog::backdrop{background:#3b2a6b77;backdrop-filter:blur(4px)}
 .ikonbox .sico{width:68px;height:68px;border-radius:18px;border:1.5px dashed var(--line)}
 .ikonbox p{margin-top:6px}
 .app.kunci aside,.app.kunci main{visibility:hidden}
+.tbl{padding:0 18px;max-height:min(62vh,640px);overflow:auto}
+.tbl th,.scroll[style*="max-height"] th{position:sticky;top:0;background:#fff;z-index:2;box-shadow:0 1px 0 var(--line)}
 .pautan{background:none;border:0;padding:0;color:var(--teal-d);font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px}
 @media(max-width:860px){
  .hero{grid-template-columns:1fr}
@@ -866,14 +868,20 @@ function paparPengguna(el, d) {
   const nama = id => (d.peranan.find(p => p.id === id) || {}).nama || id;
   const opsyen = d.peranan.filter(p => p.id !== 'admin' || me.peranan === 'admin').map(p => [p.id, p.nama]);
   const asas = [['nama','Nama penuh*'],['jawatan','Jawatan'],['unit','Unit / wad'],['email','E-mel','email'],['peranan','Peranan*','select',opsyen]];
-  el.innerHTML = `<div class="head"><input id="cari" placeholder="Cari nama, ID atau unit…" style="max-width:320px">${can('tetapan.pengguna','tambah') ? '<div class="acts" style="margin:0"><button class="btn ghost sm" id="pukal">Daftar pukal</button><button class="btn sm" id="tambah">+ Tambah pengguna</button></div>' : ''}</div><div class="card scroll"><table><thead><tr><th>ID</th><th>Nama</th><th>Unit</th><th>Peranan</th><th>Status</th><th>Log masuk akhir</th><th></th></tr></thead><tbody></tbody></table></div>`;
+  const jml = d.pengguna.length, aktif = d.pengguna.filter(u => u.status === 'aktif').length, belum = d.pengguna.filter(u => u.status === 'aktif' && u.wajibTukar).length;
+  const kad = (n, t) => `<div class="card stat"><b>${n}</b><span>${t}</span></div>`;
+  const ringkasan = `<div class="stats">${kad(jml, 'Jumlah pengguna')}${kad(aktif, 'Aktif')}${kad(jml - aktif, 'Tidak aktif')}${kad(belum, 'Belum tetapkan kata laluan')}</div><p class="meta" style="margin:-8px 0 14px">${d.peranan.map(p => `${esc(p.nama)}: <b>${d.pengguna.filter(u => u.peranan === p.id).length}</b>`).join(' · ')}</p>`;
+  el.innerHTML = `${ringkasan}<div class="head"><div class="acts" style="margin:0"><input id="cari" placeholder="Cari nama, ID atau unit…" style="width:280px;max-width:100%"><select id="tapisU" style="width:auto"><option value="">Semua status</option><option value="aktif">Aktif</option><option value="tidak aktif">Tidak aktif</option><option value="belum">Belum tetapkan kata laluan</option></select></div>${can('tetapan.pengguna','tambah') ? '<div class="acts" style="margin:0"><button class="btn ghost sm" id="pukal">Daftar pukal</button><button class="btn sm" id="tambah">+ Tambah pengguna</button></div>' : ''}</div><p class="meta" id="bilPapar" style="margin:0 0 8px"></p><div class="card tbl"><table><thead><tr><th>ID</th><th>Nama</th><th>Unit</th><th>Peranan</th><th>Status</th><th>Log masuk akhir</th><th></th></tr></thead><tbody></tbody></table></div>`;
   const lukis = () => {
     const q = $('#cari', el).value.toLowerCase();
-    $('tbody', el).innerHTML = d.pengguna.filter(u => (u.noPekerja + u.nama + u.unit).toLowerCase().includes(q)).map(u => `<tr><td>${esc(u.noPekerja)}</td><td>${esc(u.nama)}<div class="meta">${esc(u.jawatan)}</div></td><td>${esc(u.unit)}</td><td>${esc(nama(u.peranan))}</td><td><span class="tag ${u.status === 'aktif' ? '' : 'hot'}">${esc(u.status)}</span></td><td>${esc(u.logMasukAkhir)}</td><td>${can('tetapan.pengguna','ubah') && (u.peranan !== 'admin' || me.peranan === 'admin') ? `<button class="btn ghost sm" data-u="${u.id}">Ubah</button> ${u.id !== me.id ? `<button class="btn ghost sm" data-r="${u.id}">Set semula</button>` : ''}` : ''}</td></tr>`).join('');
+    const t = $('#tapisU', el).value;
+    const senarai = d.pengguna.filter(u => (u.noPekerja + u.nama + u.unit).toLowerCase().includes(q) && (!t || (t === 'belum' ? u.status === 'aktif' && u.wajibTukar : u.status === t)));
+    $('#bilPapar', el).textContent = `Menunjukkan ${senarai.length} daripada ${jml} pengguna`;
+    $('tbody', el).innerHTML = senarai.map(u => `<tr><td>${esc(u.noPekerja)}</td><td>${esc(u.nama)}<div class="meta">${esc(u.jawatan)}</div></td><td>${esc(u.unit)}</td><td>${esc(nama(u.peranan))}</td><td><span class="tag ${u.status === 'aktif' ? '' : 'hot'}">${esc(u.status)}</span></td><td>${esc(u.logMasukAkhir)}</td><td>${can('tetapan.pengguna','ubah') && (u.peranan !== 'admin' || me.peranan === 'admin') ? `<button class="btn ghost sm" data-u="${u.id}">Ubah</button> ${u.id !== me.id ? `<button class="btn ghost sm" data-r="${u.id}">Set semula</button>` : ''}` : ''}</td></tr>`).join('');
     $$('[data-u]', el).forEach(b => b.onclick = () => { const u = d.pengguna.find(x => x.id === b.dataset.u); borang('Ubah ' + u.noPekerja, [...asas, ['status','Status','select',['aktif','tidak aktif']]], u, async f => { await api('simpanPengguna', {...f, id: u.id}); dlg.close(); toast('Disimpan.'); papar(); }); });
     $$('[data-r]', el).forEach(b => b.onclick = () => sahkan('Set semula kata laluan pengguna ini?', async () => tunjukKataLaluan(await api('setSemulaKataLaluan', {id: b.dataset.r}))));
   };
-  $('#cari', el).oninput = lukis; lukis();
+  $('#cari', el).oninput = lukis; $('#tapisU', el).onchange = lukis; lukis();
   const pk = $('#pukal', el);
   if (pk) pk.onclick = () => daftarPukal(d, opsyen);
   const t = $('#tambah', el);
