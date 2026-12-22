@@ -392,6 +392,7 @@ const PANDUAN = {
   'tetapan-pengguna': {siapa: 'aina', langkah: () => [
     [null, 'Di sini anda mengurus akaun pengguna.'],
     ['#tambah', 'Langkah 1: Tekan "+ Tambah pengguna", isi maklumat dan pilih peranan.'],
+    ['#pukal', 'Untuk ramai staf sekali gus, tekan "Daftar pukal", tampal senarai daripada Excel, semak, kemudian Daftar.'],
     [null, 'Langkah 2: Salin kata laluan sementara. Ia dipaparkan sekali sahaja.'],
     ['#cari', 'Langkah 3: Cari pengguna mengikut nama, ID atau unit.'],
     ['#isi table', 'Langkah 4: Tekan "Ubah" untuk kemas kini, atau "Set semula" jika lupa kata laluan.']]},
@@ -565,7 +566,7 @@ function ikatIkon(el) {
 /* ---------- dialog & borang ---------- */
 const dlg = $('#dlg');
 function dialog(html, {tutup = true} = {}) {
-  dlg.innerHTML = html;
+  dlg.innerHTML = html; dlg.style.width = '';
   dlg.oncancel = e => { if (!tutup) e.preventDefault(); };
   if (!dlg.open) dlg.showModal();
   $$('[data-close]', dlg).forEach(b => b.onclick = () => dlg.close());
@@ -751,11 +752,106 @@ function tunjukKataLaluan(r) {
   dialog(`<div class="tip">${jururawat()}<p>Salin sekarang. Ia tidak dipaparkan lagi.</p></div><h3>Kata laluan sementara</h3><p>ID: <b>${esc(r.noPekerja)}</b></p><p style="font-size:22px;margin:10px 0"><code>${esc(r.kataLaluanSementara)}</code></p><p class="meta">Dipaparkan sekali sahaja. Serahkan terus kepada pengguna; mereka wajib menukarnya semasa log masuk.</p><div class="acts"><button class="btn" data-close>Selesai</button></div>`);
 }
 
+/* ---------- daftar pengguna secara pukal ---------- */
+const KOLUM_PUKAL = {noPekerja: ['nopekerja', 'id', 'idpekerja'], nama: ['nama', 'namapenuh'], jawatan: ['jawatan'], unit: ['unit', 'wad', 'unitwad'], email: ['email', 'emel'], peranan: ['peranan']};
+const URUTAN_PUKAL = ['noPekerja', 'nama', 'jawatan', 'unit', 'email', 'peranan'];
+function parseJadual(teks) {
+  teks = String(teks).replace(/^\ufeff/, '').trim();
+  if (!teks) return [];
+  const b1 = teks.split(/\r?\n/)[0];
+  const sep = b1.includes('\t') ? '\t' : (b1.split(';').length > b1.split(',').length ? ';' : ',');
+  const rows = []; let r = [], c = '', q = false;
+  for (let i = 0; i < teks.length; i++) {
+    const ch = teks[i];
+    if (q) { if (ch === '"') { if (teks[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"' && !c) q = true;
+    else if (ch === sep) { r.push(c); c = ''; }
+    else if (ch === '\n') { r.push(c); rows.push(r); r = []; c = ''; }
+    else if (ch !== '\r') c += ch;
+  }
+  r.push(c); rows.push(r);
+  return rows.map(x => x.map(v => v.trim())).filter(x => x.some(v => v));
+}
+function bacaPukal(teks, peranan, lalai, ada) {
+  const rows = parseJadual(teks);
+  if (!rows.length) return [];
+  const norm = v => String(v).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const kepala = rows[0].map(norm);
+  const adaKepala = kepala.includes('nama') || kepala.includes('namapenuh');
+  let peta = URUTAN_PUKAL.map((_, i) => i);
+  if (adaKepala) peta = URUTAN_PUKAL.map(k => kepala.findIndex(h => KOLUM_PUKAL[k].includes(h)));
+  const lihatSah = new Set(ada.map(x => x.toUpperCase())), nampak = new Set();
+  return rows.slice(adaKepala ? 1 : 0).map(r => {
+    const o = {}; URUTAN_PUKAL.forEach((k, i) => o[k] = peta[i] >= 0 ? (r[peta[i]] || '') : '');
+    o.noPekerja = o.noPekerja.toUpperCase();
+    const p = o.peranan ? peranan.find(x => norm(x[0]) === norm(o.peranan) || norm(x[1]) === norm(o.peranan)) : peranan.find(x => x[0] === lalai);
+    o.peranan = p ? p[0] : ''; o.ralat = '';
+    if (!/^[A-Z0-9._-]{3,30}$/.test(o.noPekerja)) o.ralat = 'ID tidak sah (3-30 aksara)';
+    else if (!o.nama) o.ralat = 'Nama kosong';
+    else if (!p) o.ralat = 'Peranan tidak sah';
+    else if (lihatSah.has(o.noPekerja)) o.ralat = 'ID sudah wujud';
+    else if (nampak.has(o.noPekerja)) o.ralat = 'ID berulang dalam senarai';
+    nampak.add(o.noPekerja);
+    return o;
+  });
+}
+const csvSel = v => '"' + String(v ?? '').replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"';
+function muatCsv(nama, rows) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(csvSel).join(',')).join('\r\n')], {type: 'text/csv'}));
+  a.download = nama; a.click(); URL.revokeObjectURL(a.href);
+}
+function daftarPukal(d, opsyen) {
+  const ada = d.pengguna.map(u => u.noPekerja);
+  dialog(`<div class="tip">${jururawat('aina')}<p>Salin senarai staf daripada Excel dan tampal di bawah, atau muat naik fail CSV.</p></div>
+    <h3>Daftar pengguna secara pukal</h3>
+    <p class="meta">Lajur: <b>ID pekerja, Nama, Jawatan, Unit, E-mel, Peranan</b>. Baris pertama (tajuk) dan lajur Peranan adalah pilihan. Maksimum 300 baris.</p>
+    <label for="pk_teks">Tampal senarai di sini</label><textarea id="pk_teks" rows="5" style="font-family:monospace;font-size:13px" placeholder="JT001	Siti Aminah	Jururawat U29	Wad 5A	siti@contoh.com"></textarea>
+    <div class="acts" style="align-items:center"><button type="button" class="btn ghost sm" id="pk_fail">Muat naik CSV</button><input type="file" id="pk_file" accept=".csv,.txt,text/csv,text/plain" hidden><button type="button" class="btn ghost sm" id="pk_tpl">Muat turun templat</button></div>
+    <label for="pk_peranan">Peranan lalai (jika lajur Peranan kosong)</label><select id="pk_peranan">${opsyen.map(([a, b]) => `<option value="${esc(a)}" ${a === 'user' ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+    <div id="pk_prev" style="margin-top:12px"></div>
+    <div class="err" id="pk_err" hidden></div>
+    <div class="acts"><button type="button" class="btn" id="pk_hantar" disabled>Daftar</button><button type="button" class="btn ghost" data-close>Batal</button></div>`);
+  dlg.style.width = 'min(920px,96vw)';
+  let sah = [];
+  const lukis = () => {
+    const rows = bacaPukal($('#pk_teks', dlg).value, opsyen, $('#pk_peranan', dlg).value, ada), nama = Object.fromEntries(opsyen);
+    sah = rows.filter(r => !r.ralat);
+    $('#pk_err', dlg).hidden = rows.length <= 300; $('#pk_err', dlg).textContent = 'Terlalu banyak baris. Pecahkan kepada beberapa kumpulan (maksimum 300).';
+    $('#pk_prev', dlg).innerHTML = rows.length ? `<p><b>${sah.length}</b> sah, <b style="color:#a3155f">${rows.length - sah.length}</b> bermasalah (akan dilangkau)</p><div class="scroll" style="max-height:240px;overflow:auto"><table><tr><th>#</th><th>ID</th><th>Nama</th><th>Jawatan</th><th>Unit</th><th>Peranan</th><th>Semakan</th></tr>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.noPekerja)}</td><td>${esc(r.nama)}</td><td>${esc(r.jawatan)}</td><td>${esc(r.unit)}</td><td>${esc(nama[r.peranan] || r.peranan)}</td><td>${r.ralat ? `<span class="tag hot">${esc(r.ralat)}</span>` : '<span class="tag">Sah</span>'}</td></tr>`).join('')}</table></div>` : '';
+    const b = $('#pk_hantar', dlg); b.disabled = !sah.length || rows.length > 300; b.textContent = sah.length ? `Daftar ${sah.length} pengguna` : 'Daftar';
+  };
+  $('#pk_teks', dlg).oninput = lukis; $('#pk_peranan', dlg).onchange = lukis;
+  $('#pk_fail', dlg).onclick = () => $('#pk_file', dlg).click();
+  $('#pk_file', dlg).onchange = async e => { const f = e.target.files[0]; if (f) { $('#pk_teks', dlg).value = await f.text(); lukis(); } };
+  $('#pk_tpl', dlg).onclick = () => muatCsv('templat-pengguna.csv', [['ID pekerja', 'Nama', 'Jawatan', 'Unit', 'E-mel', 'Peranan'], ['CONTOH001', 'Nama Contoh (padam baris ini)', 'Jururawat U29', 'Wad 5A', '', 'user']]);
+  $('#pk_hantar', dlg).onclick = async () => {
+    const b = $('#pk_hantar', dlg), hasil = [];
+    $$('button, textarea, select', dlg).forEach(x => x.disabled = true);
+    let putus = '';
+    try {
+      for (let i = 0; i < sah.length; i += 5) {
+        b.textContent = `Mendaftar… ${Math.min(i, sah.length)} / ${sah.length}`;
+        hasil.push(...await api('simpanPenggunaPukal', {baris: sah.slice(i, i + 5).map(({ralat, ...r}) => r)}));
+      }
+    } catch (e) { putus = e.message; }
+    papar();
+    const nama2 = Object.fromEntries(sah.map(r => [r.noPekerja, r.nama])), ok = hasil.filter(h => h.ok);
+    dialog(`<div class="tip">${jururawat('aina')}<p>Salin atau muat turun kata laluan sekarang. Ia tidak dipaparkan lagi.</p></div><h3>${ok.length} daripada ${sah.length} pengguna didaftarkan</h3>
+      ${putus ? `<div class="err">Proses terhenti: ${esc(putus)}. ${sah.length - hasil.length} baris belum diproses.</div>` : ''}
+      <p class="meta">Setiap pengguna wajib menukar kata laluan sementara ini semasa log masuk pertama. Serahkan secara peribadi.</p>
+      <div class="scroll" style="max-height:300px;overflow:auto"><table><tr><th>ID</th><th>Nama</th><th>Kata laluan sementara</th></tr>${hasil.map(h => `<tr><td>${esc(h.noPekerja)}</td><td>${esc(nama2[h.noPekerja])}</td><td>${h.ok ? `<code>${esc(h.kataLaluanSementara)}</code>` : `<span class="tag hot">${esc(h.ralat)}</span>`}</td></tr>`).join('')}</table></div>
+      <div class="acts"><button class="btn" id="pk_csv">Muat turun CSV</button><button class="btn ghost" data-close>Selesai</button></div>`);
+    dlg.style.width = 'min(760px,96vw)';
+    $('#pk_csv', dlg).onclick = () => muatCsv('kata-laluan-sementara.csv', [['ID pekerja', 'Nama', 'Kata laluan sementara', 'Status'], ...hasil.map(h => [h.noPekerja, nama2[h.noPekerja], h.ok ? h.kataLaluanSementara : '', h.ok ? 'Berjaya' : h.ralat])]);
+  };
+}
+
 function paparPengguna(el, d) {
   const nama = id => (d.peranan.find(p => p.id === id) || {}).nama || id;
   const opsyen = d.peranan.filter(p => p.id !== 'admin' || me.peranan === 'admin').map(p => [p.id, p.nama]);
   const asas = [['nama','Nama penuh*'],['jawatan','Jawatan'],['unit','Unit / wad'],['email','E-mel','email'],['peranan','Peranan*','select',opsyen]];
-  el.innerHTML = `<div class="head"><input id="cari" placeholder="Cari nama, ID atau unit…" style="max-width:320px">${can('tetapan.pengguna','tambah') ? '<button class="btn sm" id="tambah">+ Tambah pengguna</button>' : ''}</div><div class="card scroll"><table><thead><tr><th>ID</th><th>Nama</th><th>Unit</th><th>Peranan</th><th>Status</th><th>Log masuk akhir</th><th></th></tr></thead><tbody></tbody></table></div>`;
+  el.innerHTML = `<div class="head"><input id="cari" placeholder="Cari nama, ID atau unit…" style="max-width:320px">${can('tetapan.pengguna','tambah') ? '<div class="acts" style="margin:0"><button class="btn ghost sm" id="pukal">Daftar pukal</button><button class="btn sm" id="tambah">+ Tambah pengguna</button></div>' : ''}</div><div class="card scroll"><table><thead><tr><th>ID</th><th>Nama</th><th>Unit</th><th>Peranan</th><th>Status</th><th>Log masuk akhir</th><th></th></tr></thead><tbody></tbody></table></div>`;
   const lukis = () => {
     const q = $('#cari', el).value.toLowerCase();
     $('tbody', el).innerHTML = d.pengguna.filter(u => (u.noPekerja + u.nama + u.unit).toLowerCase().includes(q)).map(u => `<tr><td>${esc(u.noPekerja)}</td><td>${esc(u.nama)}<div class="meta">${esc(u.jawatan)}</div></td><td>${esc(u.unit)}</td><td>${esc(nama(u.peranan))}</td><td><span class="tag ${u.status === 'aktif' ? '' : 'hot'}">${esc(u.status)}</span></td><td>${esc(u.logMasukAkhir)}</td><td>${can('tetapan.pengguna','ubah') && (u.peranan !== 'admin' || me.peranan === 'admin') ? `<button class="btn ghost sm" data-u="${u.id}">Ubah</button> ${u.id !== me.id ? `<button class="btn ghost sm" data-r="${u.id}">Set semula</button>` : ''}` : ''}</td></tr>`).join('');
@@ -763,6 +859,8 @@ function paparPengguna(el, d) {
     $$('[data-r]', el).forEach(b => b.onclick = () => sahkan('Set semula kata laluan pengguna ini?', async () => tunjukKataLaluan(await api('setSemulaKataLaluan', {id: b.dataset.r}))));
   };
   $('#cari', el).oninput = lukis; lukis();
+  const pk = $('#pukal', el);
+  if (pk) pk.onclick = () => daftarPukal(d, opsyen);
   const t = $('#tambah', el);
   if (t) t.onclick = () => borang('Tambah pengguna', [['noPekerja','ID pekerja*'], ...asas], {peranan: 'user'}, async f => { const r = await api('simpanPengguna', f); await papar(); tunjukKataLaluan(r); });
 }
